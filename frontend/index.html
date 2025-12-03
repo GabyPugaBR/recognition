@@ -59,6 +59,13 @@
       font-size: 12px;
       opacity: 0.7;
     }
+    .status {
+      margin-top: 30px;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+    }
   </style>
 </head>
 <body>
@@ -71,9 +78,26 @@
   <button class="btn" disabled>
     Coming Soon
   </button>
+  <div class="status" id="statusBox">Checking backend status...</div>
+  <footer> v0.0.1 – MVP in progress</footer>
 
-  <footer>
-    v0.0.1 – MVP in progress
-  </footer>
+  <script>
+    async function checkBackend() {
+      const statusBox = document.getElementById('statusBox');
+  
+      try {
+        const response = await fetch('http://localhost:4000/api/health');
+        const data = await response.json();
+  
+        statusBox.textContent = `Backend OK ✓ — ${data.service}`;
+        statusBox.style.background = 'rgba(0, 255, 0, 0.15)';
+      } catch (err) {
+        statusBox.textContent = 'Backend Offline ✗';
+        statusBox.style.background = 'rgba(255, 0, 0, 0.2)';
+      }
+    }
+  
+    checkBackend();
+  </script>
 </body>
 </html>
