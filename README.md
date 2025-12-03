@@ -1,5 +1,5 @@
 # recognition
-First attempt of full-stack web app project
+####First attempt of full-stack web app project
 
 Project Recognition 
 
@@ -34,7 +34,7 @@ We’ll start small so you don’t pay anything and only add complexity when we 
 
 ⸻
 
-Phase 0 – Today’s Goal
+###Phase 0 – Today’s Goal
 
 Goal for today:
 👉 Create the project structure and a super simple landing page for Project Recognition that you can push to GitHub and (optionally) host via GitHub Pages.
@@ -98,7 +98,7 @@ I’ll treat it as the same ongoing app and build on our previous steps.
 
 ⸻
 
-Next small tasks (future days)
+###Next small tasks (future days)
 
 Here are some logical “daily” chunks we can do together:
 	1.	Define the core features & data model (what a “recognition” is: fields, users, roles, etc.).
@@ -113,3 +113,89 @@ Here are some logical “daily” chunks we can do together:
 ⸻
 
 If you tell me what you’ve already done (GitHub, etc.) I can tailor the next step exactly. For now, if you create that folder structure and index.html, you’ll already have Day 1 of Project Recognition done.
+
+Short answer: don’t start with git pull when you’re unsure.
+Your first move should almost always be: check the status.
+
+⸻
+## Dealing with GitHub
+1. When you’re not sure if everything is pushed
+
+In VS Code, open the terminal in your project and run:
+
+git fetch origin
+git status
+
+	•	git fetch origin updates your knowledge of what’s on GitHub without changing your files.
+	•	git status then tells you how your local main compares to GitHub’s main.
+
+You’ll see one of these:
+	1.	“Your branch is up to date with ‘origin/main’.”
+→ Everything is pushed. You’re good.
+	2.	“Your branch is ahead of ‘origin/main’ by N commits.”
+→ You have commits locally that are not yet on GitHub.
+Next step:
+
+git push origin main
+
+
+	3.	“Your branch is behind ‘origin/main’ by N commits.” (and no local changes)
+→ GitHub has new commits (maybe you edited on the website or another machine).
+Next step:
+
+git pull origin main
+
+
+	4.	Both ahead and behind, or you see uncommitted changes
+	•	First commit your work (git add . → git commit -m "message").
+	•	Then you can:
+
+git pull --rebase origin main
+
+if there are changes on GitHub too.
+
+⸻
+
+2. Will git pull “bring old content into my VS Code”?
+
+Not in the sense of overwriting your newer work silently.
+	•	git pull takes what’s on GitHub and:
+	•	fast-forwards if you had nothing new locally, or
+	•	merges/rebases if both sides have new commits.
+	•	If there’s a conflict, Git will stop and ask you to resolve it. It won’t just smash your code without warning.
+
+Since you’re the only person on main, conflicts only happen if:
+	•	You edited files directly on GitHub and
+	•	You also made new commits locally that touch the same lines.
+
+⸻
+
+3. Simple “only-me-on-main” workflow
+
+Day-to-day, you can keep it this simple:
+	1.	Before you start working
+
+git fetch origin
+git status   # If behind, do: git pull origin main
+
+
+	2.	After you finish a chunk of work
+
+git status          # See what changed
+git add .
+git commit -m "Describe what you did"
+git push origin main
+
+
+
+⸻
+
+4. VS Code quick cues
+
+In the Source Control panel in VS Code:
+	•	An up arrow with a number = commits to push.
+	•	A down arrow with a number = commits to pull.
+
+If you’re ever unsure: fetch → status first, then decide whether to pull or push.
+
+If you want, next message you can paste exactly what git status shows in your project and I’ll walk through what it means line by line.
