@@ -63,6 +63,7 @@ Step 2: Minimal frontend (pure HTML for now)
 
 Inside frontend/, create a file index.html with this starter content:
 
+
 ⸻
 
 Step 3: Put it under Git and GitHub
