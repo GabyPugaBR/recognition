@@ -196,6 +196,6 @@ In the Source Control panel in VS Code:
 	•	An up arrow with a number = commits to push.
 	•	A down arrow with a number = commits to pull.
 
-If you’re ever unsure: fetch → status first, then decide whether to pull or push.
+## If you’re ever unsure: fetch → status first, then decide whether to pull or push.
 
 If you want, next message you can paste exactly what git status shows in your project and I’ll walk through what it means line by line.
